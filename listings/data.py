@@ -1,31 +1,30 @@
-import json
-from pathlib import Path
-
-
-SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample.json"
-
-
-def dataset():
-    return json.loads(SAMPLE.read_text(encoding="utf-8"))
+from db.database import connection
 
 
 def listings():
-    data = dataset()
-    animals = {item["id"]: item for item in data["animals"]}
-    users = {item["id"]: item for item in data["users"]}
+    with connection() as conn:
+        rows = conn.execute("""
+            SELECT l.*, a.name AS animal_name, a.species, u.name AS author_name
+            FROM listing AS l JOIN animal AS a ON a.id=l.animal_id
+            JOIN local_user AS u ON u.id=l.author_id
+            ORDER BY l.id
+        """).fetchall()
     return [
-        {**entry, "animal": animals[entry["animal_id"]],
-         "author": users[entry["author_id"]]}
-        for entry in data["listings"]
+        {**dict(row), "animal": {"name": row["animal_name"], "species": row["species"]},
+         "author": {"name": row["author_name"]}}
+        for row in rows
     ]
 
 
 def animals():
-    return dataset()["animals"]
+    with connection() as conn:
+        return conn.execute(
+            "SELECT id, name, species, description FROM animal ORDER BY id"
+        ).fetchall()
 
 
 def responses(listing_id):
-    return [
-        item for item in dataset()["responses"]
-        if item["listing_id"] == listing_id
-    ]
+    with connection() as conn:
+        return conn.execute(
+            "SELECT message FROM response WHERE listing_id=? ORDER BY id", (listing_id,)
+        ).fetchall()
