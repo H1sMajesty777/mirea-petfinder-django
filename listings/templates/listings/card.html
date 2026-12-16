@@ -1,0 +1,6 @@
+<li class="box">
+  <p class="meta">{% if entry.kind == 'lost' %}Пропал питомец{% else %}Найден питомец{% endif %}</p>
+  <h2><a href="{% url 'listings:detail' entry.id %}">{{ entry.animal.name|default:"Без клички" }}</a></h2>
+  <p>{{ entry.location }} · {{ entry.animal.species }}</p>
+  {% if entry.status == 'closed' %}<p class="meta">Объявление закрыто</p>{% endif %}
+</li>

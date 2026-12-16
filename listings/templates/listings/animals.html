@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Животные{% endblock %}
+{% block content %}
+<h1>Животные</h1>
+<ul class="cards">{% for animal in animals %}
+ <li class="box"><a href="{% url 'listings:animal' animal.id %}">{{ animal.name }}</a> · {{ animal.species }}</li>
+{% empty %}<li>Карточек пока нет.</li>{% endfor %}</ul>
+{% endblock %}

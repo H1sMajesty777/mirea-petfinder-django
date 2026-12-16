@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Поиск потерянных животных{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Поиск потерянных животных</h1>
+  <p>Посмотрите объявления о потерянных и найденных питомцах в вашем районе.</p>
+  <a class="button" href="{% url 'listings:index' %}">Открыть объявления</a>
+</section>
+{% endblock %}

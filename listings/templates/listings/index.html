@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Объявления{% endblock %}
+{% block content %}
+<h1>Объявления</h1>
+{% block tools %}{% endblock %}
+<ul class="cards">
+  {% for entry in entries %}
+  {% include 'listings/card.html' %}
+  {% empty %}
+  <li class="box">Объявлений пока нет.</li>
+  {% endfor %}
+</ul>
+{% block pagination %}{% endblock %}
+{% endblock %}
