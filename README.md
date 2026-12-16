@@ -1,0 +1,16 @@
+# Сервис поиска владельцев потерянных животных
+
+Сквозной проект по дисциплине «Технологии разработки приложений на базе фреймворков».
+Тема №459, ЭФБО-09-24. Данные в примере демонстрационные.
+
+## Локальный запуск
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python manage.py check
+.\.venv\Scripts\python manage.py runserver
+```
+
+Откройте http://127.0.0.1:8000/. ПР5 использует JSON, приложения
+`pages` и `listings` и функциональные представления Django.

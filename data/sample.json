@@ -1,0 +1,160 @@
+{
+  "animals": [
+    {
+      "id": 1,
+      "name": "Луна",
+      "species": "Кошка",
+      "description": "Серая кошка с белыми лапами и жёлтыми глазами."
+    },
+    {
+      "id": 2,
+      "name": "Чип",
+      "species": "Собака",
+      "description": "Небольшой рыжий пёс в синем ошейнике."
+    },
+    {
+      "id": 3,
+      "name": "Ирис",
+      "species": "Кошка",
+      "description": "Трёхцветная короткошёрстная кошка."
+    },
+    {
+      "id": 4,
+      "name": "Бруно",
+      "species": "Собака",
+      "description": "Чёрный пёс с белым пятном на груди."
+    },
+    {
+      "id": 5,
+      "name": "Клёпа",
+      "species": "Попугай",
+      "description": "Зелёный волнистый попугай."
+    },
+    {
+      "id": 6,
+      "name": "Марс",
+      "species": "Кошка",
+      "description": "Рыжий кот с полосатым хвостом."
+    },
+    {
+      "id": 7,
+      "name": "Нора",
+      "species": "Собака",
+      "description": "Светлая собака с красным ошейником."
+    },
+    {
+      "id": 8,
+      "name": "Снежок",
+      "species": "Кролик",
+      "description": "Белый декоративный кролик."
+    },
+    {
+      "id": 9,
+      "name": "Филя",
+      "species": "Кошка",
+      "description": "Чёрный кот с зелёными глазами."
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Анна"
+    },
+    {
+      "id": 2,
+      "name": "Максим"
+    },
+    {
+      "id": 3,
+      "name": "Ирина"
+    }
+  ],
+  "listings": [
+    {
+      "id": 1,
+      "animal_id": 1,
+      "author_id": 1,
+      "kind": "lost",
+      "location": "Тропарёво",
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "animal_id": 2,
+      "author_id": 2,
+      "kind": "found",
+      "location": "Коньково",
+      "status": "open"
+    },
+    {
+      "id": 3,
+      "animal_id": 3,
+      "author_id": 3,
+      "kind": "lost",
+      "location": "Юго-Западная",
+      "status": "open"
+    },
+    {
+      "id": 4,
+      "animal_id": 4,
+      "author_id": 1,
+      "kind": "found",
+      "location": "Тропарёво",
+      "status": "open"
+    },
+    {
+      "id": 5,
+      "animal_id": 5,
+      "author_id": 2,
+      "kind": "lost",
+      "location": "Коньково",
+      "status": "open"
+    },
+    {
+      "id": 6,
+      "animal_id": 6,
+      "author_id": 3,
+      "kind": "found",
+      "location": "Юго-Западная",
+      "status": "open"
+    },
+    {
+      "id": 7,
+      "animal_id": 7,
+      "author_id": 1,
+      "kind": "lost",
+      "location": "Тропарёво",
+      "status": "open"
+    },
+    {
+      "id": 8,
+      "animal_id": 8,
+      "author_id": 2,
+      "kind": "found",
+      "location": "Коньково",
+      "status": "closed"
+    },
+    {
+      "id": 9,
+      "animal_id": 9,
+      "author_id": 3,
+      "kind": "lost",
+      "location": "Юго-Западная",
+      "status": "open"
+    }
+  ],
+  "responses": [
+    {
+      "id": 1,
+      "listing_id": 1,
+      "author_id": 2,
+      "message": "Видел похожую кошку возле парка."
+    },
+    {
+      "id": 2,
+      "listing_id": 2,
+      "author_id": 3,
+      "message": "Могу уточнить приметы у соседей."
+    }
+  ]
+}
