@@ -1,30 +1,23 @@
-from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
-from . import data
-
-
-def by_id(items, pk):
-    for item in items:
-        if item["id"] == pk:
-            return item
-    raise Http404("Запись не найдена")
+from .models import Animal, Listing
 
 
 def listings(request):
-    return render(request, "listings/index.html", {"entries": data.listings()})
+    entries = Listing.objects.select_related("animal", "author")
+    return render(request, "listings/index.html", {"entries": entries})
 
 
 def detail(request, pk):
+    entry = get_object_or_404(Listing.objects.select_related("animal", "author"), pk=pk)
     return render(request, "listings/detail.html", {
-        "entry": by_id(data.listings(), pk),
-        "replies": data.responses(pk),
+        "entry": entry, "replies": entry.responses.select_related("author"),
     })
 
 
 def animals(request):
-    return render(request, "listings/animals.html", {"animals": data.animals()})
+    return render(request, "listings/animals.html", {"animals": Animal.objects.all()})
 
 
 def animal(request, pk):
-    return render(request, "listings/animal.html", {"animal": by_id(data.animals(), pk)})
+    return render(request, "listings/animal.html", {"animal": get_object_or_404(Animal, pk=pk)})
