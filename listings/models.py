@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 
 
 class Animal(models.Model):
@@ -15,6 +16,14 @@ class Animal(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ListingQuerySet(models.QuerySet):
+    def open(self):
+        return self.filter(status=Listing.Status.OPEN)
+
+    def with_related(self):
+        return self.select_related("animal", "author")
 
 
 class Listing(models.Model):
@@ -41,8 +50,13 @@ class Listing(models.Model):
         "статус", max_length=6, choices=Status.choices, default=Status.OPEN,
     )
 
+    observed_on = models.DateField("дата наблюдения", default=timezone.localdate)
+    updated_at = models.DateTimeField("обновлено", auto_now=True)
+    objects = ListingQuerySet.as_manager()
+
     class Meta:
         ordering = ["id"]
+        indexes = [models.Index(fields=["status", "observed_on"])]
         verbose_name = "объявление"
         verbose_name_plural = "объявления"
 

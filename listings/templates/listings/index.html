@@ -2,6 +2,7 @@
 {% block title %}Объявления{% endblock %}
 {% block content %}
 <h1>Объявления</h1>
+{% if stats %}<p class="meta">Открыто {{ stats.open_total }} · Закрыто {{ stats.closed_total }}</p>{% endif %}
 {% block tools %}{% endblock %}
 <ul class="cards">
   {% for entry in entries %}
@@ -10,5 +11,5 @@
   <li class="box">Объявлений пока нет.</li>
   {% endfor %}
 </ul>
-{% block pagination %}{% endblock %}
+{% block pagination %}{% include 'listings/pagination.html' %}{% endblock %}
 {% endblock %}

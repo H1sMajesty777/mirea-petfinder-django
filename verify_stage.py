@@ -18,7 +18,7 @@ for path, expected, marker in [
     ("/listings/animals/1/", 200, "белыми лапами"),
     ("/listings/999999/", 404, ""),
 ]:
-    response = client.get(path)
+    response = client.get(path, {"sort": "old"})
     body = response.content.decode(response.charset)
     assert response.status_code == expected, (path, response.status_code, expected)
     assert marker in body, (path, marker)

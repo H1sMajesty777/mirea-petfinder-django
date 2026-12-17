@@ -1,15 +1,20 @@
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 
 from .models import Animal, Listing
+from .query import filter_entries, raw_filters, statistics
 
 
 def listings(request):
-    entries = Listing.objects.select_related("animal", "author")
-    return render(request, "listings/index.html", {"entries": entries})
+    entries = filter_entries(Listing.objects.with_related(), raw_filters(request.GET))
+    page = Paginator(entries, 6).get_page(request.GET.get("page"))
+    return render(request, "listings/index.html", {
+        "entries": page.object_list, "page_obj": page, "stats": statistics(),
+    })
 
 
 def detail(request, pk):
-    entry = get_object_or_404(Listing.objects.select_related("animal", "author"), pk=pk)
+    entry = get_object_or_404(Listing.objects.with_related(), pk=pk)
     return render(request, "listings/detail.html", {
         "entry": entry, "replies": entry.responses.select_related("author"),
     })
