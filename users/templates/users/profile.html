@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+  <h1>Профиль</h1>
+  <p>Имя пользователя: {{ request.user.get_username }}</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+  </form>
+  <p><a href="{% url 'users:password_change' %}">Изменить пароль</a></p>
+{% endblock %}

@@ -7,6 +7,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("pages.urls")),
     path("listings/", include("listings.urls")),
+    path("users/", include("users.urls")),
 ]
 
 if settings.DEBUG_TOOLBAR_ENABLED:

@@ -1,9 +1,14 @@
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
-from .forms import ListingFilterForm, ListingForm
+from .forms import ListingFilterForm, ListingForm, ResponseForm
 from .models import Animal, Listing
 from .query import filter_entries, statistics
 
@@ -39,6 +44,13 @@ class ListingsView(DataMixin, ListView):
         return context
 
 
+class MyListingsView(LoginRequiredMixin, ListingsView):
+    page_title = "Мои объявления"
+
+    def get_queryset(self):
+        return super().get_queryset().filter(author=self.request.user)
+
+
 class ListingDetailView(DataMixin, DetailView):
     queryset = Listing.objects.with_related()
     template_name = "listings/detail.html"
@@ -47,6 +59,11 @@ class ListingDetailView(DataMixin, DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["replies"] = self.object.responses.select_related("author")
+        context.setdefault("reply_form", ResponseForm())
+        context["can_close"] = self.object.status == Listing.Status.OPEN and (
+            self.request.user.pk == self.object.author_id
+            or self.request.user.has_perm("listings.moderate_listing")
+        )
         return context
 
 
@@ -101,3 +118,31 @@ class ListingUpdateView(LoginRequiredMixin, ListingFormViewMixin, UpdateView):
 
     def get_queryset(self):
         return super().get_queryset().filter(author=self.request.user)
+
+
+@login_required
+@require_POST
+def close_listing(request, pk):
+    entry = get_object_or_404(Listing, pk=pk)
+    can_moderate = request.user.has_perm("listings.moderate_listing")
+    if entry.author_id != request.user.pk and not can_moderate:
+        raise PermissionDenied
+    Listing.objects.open().filter(pk=entry.pk).update(
+        status=Listing.Status.CLOSED, updated_at=timezone.now(),
+    )
+    return redirect(entry)
+
+
+class ReplyView(LoginRequiredMixin, ListingDetailView):
+    http_method_names = ["post"]
+
+    def post(self, request, *args, **kwargs):
+        self.object = get_object_or_404(self.get_queryset().open(), pk=kwargs["pk"])
+        form = ResponseForm(request.POST)
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.listing = self.object
+            reply.author = request.user
+            reply.save()
+            return redirect(self.object)
+        return self.render_to_response(self.get_context_data(reply_form=form))

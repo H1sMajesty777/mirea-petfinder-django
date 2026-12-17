@@ -9,8 +9,21 @@
 {% if user.is_authenticated and user.pk == entry.author_id %}
 <p><a href="{% url 'listings:update' entry.pk %}">Редактировать</a></p>
 {% endif %}
+{% if can_close %}
+<form method="post" action="{% url 'listings:close' entry.pk %}">
+  {% csrf_token %}<button type="submit">Закрыть объявление</button>
+</form>
+{% endif %}
 {% endblock %}
 <h2>Отклики</h2>
-<ul>{% for reply in replies %}<li>{{ reply.message }}</li>{% empty %}<li>Откликов пока нет.</li>{% endfor %}</ul>
-{% block reply_form %}{% endblock %}
+<ul>{% for reply in replies %}<li>{{ reply.author }} · {{ reply.message }}</li>{% empty %}<li>Откликов пока нет.</li>{% endfor %}</ul>
+{% block reply_form %}
+{% if user.is_authenticated and entry.status == 'open' %}
+<form class="box edit-form" method="post" action="{% url 'listings:reply' entry.pk %}">
+  {% csrf_token %}
+  {{ reply_form.as_p }}
+  <button type="submit">Оставить отклик</button>
+</form>
+{% endif %}
+{% endblock %}
 {% endblock %}

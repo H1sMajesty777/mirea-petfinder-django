@@ -4,7 +4,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 
-from .models import Animal, Listing
+from .models import Animal, Listing, Response
 
 
 class ListingFilterForm(forms.Form):
@@ -61,3 +61,10 @@ class ListingForm(forms.ModelForm):
                 "Выберите изображение JPEG, PNG или WebP с верным расширением."
             )
         return image
+
+
+class ResponseForm(forms.ModelForm):
+    class Meta:
+        model = Response
+        fields = ("message",)
+        widgets = {"message": forms.Textarea(attrs={"rows": 3})}

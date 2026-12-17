@@ -63,6 +63,7 @@ class Listing(models.Model):
             fields=["animal", "kind"], condition=models.Q(status="open"),
             name="one_open_listing_per_animal_kind",
         )]
+        permissions = [("moderate_listing", "Может закрывать любые объявления")]
         verbose_name = "объявление"
         verbose_name_plural = "объявления"
 

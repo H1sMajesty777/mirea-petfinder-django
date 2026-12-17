@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Объявления{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 {% block content %}
 <h1>{{ page_title }}</h1>
 {% if stats %}<p class="meta">Открыто {{ stats.open_total }} · Закрыто {{ stats.closed_total }}</p>{% endif %}
