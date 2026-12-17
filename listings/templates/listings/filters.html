@@ -1,0 +1,5 @@
+<p><a class="button" href="{% url 'listings:create' %}">Создать объявление</a></p>
+<form class="box filters" method="get">
+  {{ filter_form.as_p }}
+  <p><button type="submit">Применить</button> <a href="{% url 'listings:index' %}">Сбросить</a></p>
+</form>

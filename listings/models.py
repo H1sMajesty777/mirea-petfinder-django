@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -52,16 +53,29 @@ class Listing(models.Model):
 
     observed_on = models.DateField("дата наблюдения", default=timezone.localdate)
     updated_at = models.DateTimeField("обновлено", auto_now=True)
+    image = models.ImageField("фотография", upload_to="listings/%Y/%m/", blank=True)
     objects = ListingQuerySet.as_manager()
 
     class Meta:
         ordering = ["id"]
         indexes = [models.Index(fields=["status", "observed_on"])]
+        constraints = [models.UniqueConstraint(
+            fields=["animal", "kind"], condition=models.Q(status="open"),
+            name="one_open_listing_per_animal_kind",
+        )]
         verbose_name = "объявление"
         verbose_name_plural = "объявления"
 
     def __str__(self):
         return f"{self.animal} · {self.get_kind_display()}"
+
+    def clean(self):
+        if self.animal_id and self.kind and self.status == self.Status.OPEN:
+            active = type(self).objects.open().filter(animal_id=self.animal_id, kind=self.kind)
+            if active.exclude(pk=self.pk).exists():
+                raise ValidationError(
+                    "Для этого животного уже есть открытое объявление такого типа."
+                )
 
     def get_absolute_url(self):
         return reverse("listings:detail", args=[self.pk])

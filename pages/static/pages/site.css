@@ -18,3 +18,14 @@ h2 { font-size: 1.25rem; }
 .box h2, .box p { margin: .35rem 0; }
 .meta { color: #395c54; font-size: .9rem; }
 .button, button { display: inline-block; font: inherit; font-weight: 650; color: #fff; background: #185e52; padding: .5rem .85rem; border: 0; border-radius: .4rem; text-decoration: none; cursor: pointer; }
+
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .55rem 1rem; }
+.filters p { margin: 0; align-self: end; }
+.filters label, .edit-form label { display: block; font-weight: 650; }
+input, select, textarea { max-width: 100%; padding: .4rem; border: 1px solid #91aa9e; border-radius: .3rem; font: inherit; }
+.edit-form input:not([type="checkbox"]), .edit-form select, .edit-form textarea { width: min(100%, 28rem); }
+.edit-form .helptext { display: block; color: #395c54; font-size: .9rem; }
+.edit-form { max-width: 46rem; }
+.edit-form .errorlist, .filters .errorlist { color: #a22720; }
+.pet-photo { width: min(100%, 38rem); max-height: 28rem; object-fit: contain; border-radius: .8rem; }
+.pagination { display: flex; flex-wrap: wrap; gap: .8rem; }

@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Объявления</h1>
 {% if stats %}<p class="meta">Открыто {{ stats.open_total }} · Закрыто {{ stats.closed_total }}</p>{% endif %}
-{% block tools %}{% endblock %}
+{% block tools %}{% include 'listings/filters.html' %}{% endblock %}
 <ul class="cards">
   {% for entry in entries %}
   {% include 'listings/card.html' %}
