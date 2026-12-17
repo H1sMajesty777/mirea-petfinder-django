@@ -8,7 +8,6 @@ from django.utils import timezone
 from PIL import Image
 
 from .models import Listing
-from .test_public import imported_sample  # noqa: F401
 
 
 def fields(entry, **changes):
@@ -22,7 +21,7 @@ def fields(entry, **changes):
     }
 
 
-def test_invalid_submission_keeps_values(client, imported_sample):  # noqa: F811
+def test_invalid_submission_keeps_values(client, imported_sample):
     entry = Listing.objects.get(pk=1)
     client.force_login(entry.author)
     payload = fields(entry, location="Старый район")
@@ -37,7 +36,7 @@ def test_invalid_submission_keeps_values(client, imported_sample):  # noqa: F811
     assert Listing.objects.count() == original_count
 
 
-def test_create_edit_and_upload(client, settings, tmp_path, imported_sample):  # noqa: F811
+def test_create_edit_and_upload(client, settings, tmp_path, imported_sample):
     settings.MEDIA_ROOT = tmp_path / "media"
     entry = Listing.objects.get(pk=1)
     client.force_login(entry.author)
@@ -60,7 +59,7 @@ def test_create_edit_and_upload(client, settings, tmp_path, imported_sample):  #
     assert saved.location == "Новый район" and saved.image
 
 
-def test_post_without_csrf_returns_403(imported_sample):  # noqa: F811
+def test_post_without_csrf_returns_403(imported_sample):
     client = Client(enforce_csrf_checks=True)
     entry = Listing.objects.get(pk=1)
     client.force_login(entry.author)

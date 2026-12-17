@@ -1,11 +1,10 @@
 from django.urls import resolve, reverse
 
 from .models import Listing
-from .test_public import imported_sample  # noqa: F401
 from .views import ListingDetailView, ListingsView
 
 
-def test_list_and_detail_class_dispatch(client, imported_sample):  # noqa: F811
+def test_list_and_detail_class_dispatch(client, imported_sample):
     index = reverse("listings:index")
     detail = reverse("listings:detail", args=[1])
     assert resolve(index).func.view_class is ListingsView
@@ -19,7 +18,7 @@ def test_list_and_detail_class_dispatch(client, imported_sample):  # noqa: F811
     assert result.context["replies"].count() == 1
 
 
-def test_another_author_cannot_open_editor(client, imported_sample):  # noqa: F811
+def test_another_author_cannot_open_editor(client, imported_sample):
     listing = Listing.objects.get(pk=1)
     url = reverse("listings:update", args=[listing.pk])
     assert client.get(url).status_code == 302
