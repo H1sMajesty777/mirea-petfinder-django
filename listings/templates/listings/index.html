@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Объявления{% endblock %}
 {% block content %}
-<h1>Объявления</h1>
+<h1>{{ page_title }}</h1>
 {% if stats %}<p class="meta">Открыто {{ stats.open_total }} · Закрыто {{ stats.closed_total }}</p>{% endif %}
 {% block tools %}{% include 'listings/filters.html' %}{% endblock %}
 <ul class="cards">
